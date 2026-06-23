@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Symulator CPM – Nauka Obliczeń</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <h1 class="sidebar-title">Tabela Zadań</h1>
+      <div class="table-wrapper">
+        <table class="task-table" id="taskTable">
+          <thead>
+            <tr>
+              <th>Zadanie</th>
+              <th>Czas trwania</th>
+              <th>Poprzednicy</th>
+            </tr>
+          </thead>
+          <tbody id="taskTableBody"></tbody>
+        </table>
+      </div>
+      <div class="instructions">
+        <h2>Instrukcja</h2>
+        <ol>
+          <li><strong>Przejście w przód:</strong> górne rogi to Wczesny Start (ES) i Wczesny Koniec (EF).</li>
+          <li><strong>Przejście w tył:</strong> dolne rogi to Późny Start (LS) i Późny Koniec (LF).</li>
+          <li>Środek na dole to <strong>Zapas czasu</strong>.</li>
+          <li>Kliknij w bloczek (poza polami), aby zaznaczyć zadania na <strong>ścieżce krytycznej</strong>.</li>
+        </ol>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <div class="workspace" id="workspace">
+        <svg class="arrows-layer" id="arrowsLayer">
+          <defs>
+            <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+              <polygon points="0 0, 10 3.5, 0 7" fill="#666"/>
+            </marker>
+          </defs>
+        </svg>
+        <div class="nodes-layer" id="nodesLayer"></div>
+      </div>
+
+      <footer class="action-bar">
+        <button type="button" class="btn btn-check" id="btnCheck">Sprawdź Obliczenia!</button>
+        <button type="button" class="btn btn-new" id="btnNew">Wygeneruj Nowe Zadanie</button>
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal-overlay hidden" id="modalOverlay" role="dialog" aria-modal="true">
+    <div class="modal" id="modal">
+      <div class="modal-icon" id="modalIcon" aria-hidden="true"></div>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <div class="modal-body" id="modalBody"></div>
+      <button type="button" class="btn btn-modal-close" id="modalClose">OK</button>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
